@@ -1,0 +1,4 @@
+$ bash serve_and_check.sh | grep -q 'EXPLAINER OK' && test -s docs/structure-1.png && test -s docs/structure-2.png
+
+
+[exit code 0]

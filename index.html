@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IgE, its receptor, and an antibody that gets in the way</title>
+<meta name="description" content="A four-step picture of an IgE allergic reaction, next to two real protein structures you can turn around.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Why a peanut can set off a mast cell</h1>
+  <p>A short, simplified walk through an IgE allergic reaction, then two real, measured protein structures you can rotate.
+     Last, a clearly marked idea for how a designed antibody might interrupt it.</p>
+</header>
+
+<main>
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">The reaction in four steps</h2>
+    <figure id="story" data-stage="0">
+      <svg viewBox="0 0 640 260" role="img" aria-label="Simplified drawing of a mast cell surface with receptors, IgE, an allergen and released histamine">
+        <rect class="cell" x="0" y="190" width="640" height="70"/>
+        <text class="label" x="16" y="232">mast cell</text>
+        <g class="receptor"><rect x="200" y="150" width="26" height="44" rx="6"/><rect x="400" y="150" width="26" height="44" rx="6"/>
+          <text class="label small" x="186" y="212">FcεRI</text><text class="label small" x="386" y="212">FcεRI</text></g>
+        <g class="ige"><path d="M213 150 v-40 l-22 -30 M213 110 l22 -30"/><path d="M413 150 v-40 l-22 -30 M413 110 l22 -30"/>
+          <text class="label small" x="222" y="132">IgE</text><text class="label small" x="422" y="132">IgE</text></g>
+        <g class="allergen"><ellipse cx="313" cy="62" rx="92" ry="20"/><text class="label small" x="270" y="67">allergen</text></g>
+        <g class="burst"><circle cx="120" cy="150" r="7"/><circle cx="96" cy="118" r="6"/><circle cx="140" cy="104" r="5"/>
+          <circle cx="520" cy="146" r="7"/><circle cx="548" cy="112" r="6"/><circle cx="500" cy="100" r="5"/>
+          <text class="label small" x="70" y="84">histamine</text></g>
+        <g class="blocker"><path d="M300 30 l-60 70 M300 30 l60 70"/><text class="label small" x="262" y="22">designed antibody (idea)</text></g>
+      </svg>
+      <figcaption id="caption" aria-live="polite"></figcaption>
+      <ol class="pips" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    </figure>
+    <div class="buttons">
+      <button id="play">Play</button>
+      <button id="back" class="quiet">Back</button>
+      <button id="next" class="quiet">Next</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-real">
+    <h2 id="h-real">What has actually been measured</h2>
+    <p>Both of these are experimental structures from the Protein Data Bank. Drag to rotate, scroll to zoom.</p>
+    <div class="pair">
+      <article>
+        <h3>2Y7Q: IgE stuck to its receptor</h3>
+        <div class="mol" id="mol-2y7q" data-pdb="2Y7Q"></div>
+        <p class="key"><span class="sw red"></span>receptor FcεRIα (chain A) <span class="sw blue"></span>IgE-Fc (chains B, D)</p>
+        <p>The red receptor fragment sits in the bend of the blue IgE tail. That contact is what keeps IgE parked on the mast cell.</p>
+        <a href="https://www.rcsb.org/structure/2Y7Q">RCSB entry 2Y7Q</a>
+      </article>
+      <article>
+        <h3>5G64: an existing antibody grabbing IgE</h3>
+        <div class="mol" id="mol-5g64" data-pdb="5G64"></div>
+        <p class="key"><span class="sw blue"></span>IgE-Fc (chains A, B) <span class="sw green"></span>omalizumab-derived Fab (chains H, I, L, M)</p>
+        <p>Omalizumab is an approved anti-IgE drug. Here, pieces of it (Fab fragments, not the whole antibody) are bound to IgE-Fc.
+           This shows binding. On its own, it says nothing about treatment.</p>
+        <a href="https://www.rcsb.org/structure/5G64">RCSB entry 5G64</a>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-idea">
+    <h2 id="h-idea">The idea in step four, and what it isn't</h2>
+    <p>Step four shows a hoped-for antibody that pries IgE off the receptor, so an allergen has nothing left to cross-link.
+       Recent work with AI-generated antibody designs reports early lab binders aimed at this. Those are early, mostly
+       preclinical results: no safety or effectiveness in people has been shown. Neither structure above is one of those designs.</p>
+    <p class="warn">A teaching sketch, not medical advice. Talk to a clinician about real allergies.</p>
+    <h3>Where to read more</h3>
+    <ul>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11684040/">Review of IgE-mediated food allergy (PMC)</a></li>
+      <li><a href="https://www.anthropic.com/research/early-progress-drug-development">Anthropic: early progress on drug development</a></li>
+      <li><a href="https://divergencelabs.com/publications/ige-preprint.pdf">Divergence Labs IgE preprint (PDF)</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>Made as a learning project by Sean Fitzgerald.</footer>
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
